@@ -83,8 +83,8 @@ const ProjectPage = () => {
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 sm:mb-4">{project.title}</h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-4 sm:mb-6">{project.description}</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              {project.githubUrl && <GradientButton variant="outline" onClick={() => window.open(project.githubUrl, "_blank")} className="w-full sm:w-auto"><Github size={18} />View Code</GradientButton>}
-              {project.demoUrl && <GradientButton variant="primary" onClick={() => window.open(project.demoUrl, "_blank")} className="w-full sm:w-auto"><ExternalLink size={18} />Live Demo</GradientButton>}
+              {project.githubUrl && <GradientButton variant="outline" onClick={() => window.open(project.githubUrl, "_blank", "noopener,noreferrer")} className="w-full sm:w-auto"><Github size={18} />View Code</GradientButton>}
+              {project.demoUrl && <GradientButton variant="primary" onClick={() => window.open(project.demoUrl, "_blank", "noopener,noreferrer")} className="w-full sm:w-auto"><ExternalLink size={18} />Live Demo</GradientButton>}
             </div>
           </motion.div>
 
