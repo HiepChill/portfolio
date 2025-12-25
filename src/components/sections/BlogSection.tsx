@@ -36,15 +36,15 @@ export const BlogSection = () => {
     <SectionWrapper id="blog">
       <motion.span
         variants={itemVariants}
-        className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block"
+        className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase mb-3 sm:mb-4 block"
       >
         Latest Insights
       </motion.span>
       
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-12">
         <motion.h2
           variants={itemVariants}
-          className="text-3xl md:text-4xl font-bold text-foreground mb-4 md:mb-0"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground"
         >
           Blog
         </motion.h2>
@@ -52,7 +52,7 @@ export const BlogSection = () => {
         <motion.div variants={itemVariants}>
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors group"
+            className="inline-flex items-center gap-2 text-sm sm:text-base text-primary hover:text-accent transition-colors group py-2"
           >
             View All Articles
             <ArrowRight 
@@ -63,8 +63,8 @@ export const BlogSection = () => {
         </motion.div>
       </div>
 
-      {/* Blog Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Responsive Blog Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {blogPosts.map((post) => (
           <BlogCard key={post.slug} {...post} />
         ))}

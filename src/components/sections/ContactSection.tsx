@@ -50,66 +50,69 @@ export const ContactSection = () => {
       <div className="relative max-w-4xl mx-auto">
         <motion.span
           variants={itemVariants}
-          className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block text-center"
+          className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase mb-3 sm:mb-4 block text-center"
         >
           Get In Touch
         </motion.span>
         
         <motion.h2
           variants={itemVariants}
-          className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-center"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4 text-center"
         >
           Let's Work Together
         </motion.h2>
         
         <motion.p
           variants={itemVariants}
-          className="text-muted-foreground text-center max-w-xl mx-auto mb-12"
+          className="text-sm sm:text-base text-muted-foreground text-center max-w-xl mx-auto mb-8 sm:mb-12"
         >
           Have a project in mind or want to discuss opportunities? 
           I'd love to hear from you.
         </motion.p>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Form */}
           <motion.form
             variants={itemVariants}
             onSubmit={handleSubmit}
-            className="glass rounded-2xl p-6 md:p-8"
+            className="glass rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 order-2 lg:order-1"
           >
-            <div className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  value={formState.name}
-                  onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
-                  placeholder="Your name"
-                />
+            <div className="space-y-4 sm:space-y-6">
+              {/* Name and Email - stacked on mobile, side-by-side on tablet+ */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <div>
+                  <label htmlFor="name" className="block text-xs sm:text-sm font-medium text-foreground mb-1.5 sm:mb-2">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    value={formState.name}
+                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm sm:text-base"
+                    placeholder="Your name"
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="email" className="block text-xs sm:text-sm font-medium text-foreground mb-1.5 sm:mb-2">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    value={formState.email}
+                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm sm:text-base"
+                    placeholder="your@email.com"
+                  />
+                </div>
               </div>
               
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  value={formState.email}
-                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
-                  placeholder="your@email.com"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                <label htmlFor="message" className="block text-xs sm:text-sm font-medium text-foreground mb-1.5 sm:mb-2">
                   Message
                 </label>
                 <textarea
@@ -118,7 +121,7 @@ export const ContactSection = () => {
                   rows={4}
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none text-sm sm:text-base"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -147,35 +150,35 @@ export const ContactSection = () => {
           </motion.form>
 
           {/* Social Links & Info */}
-          <motion.div variants={itemVariants} className="flex flex-col justify-center">
-            <h3 className="text-xl font-semibold text-foreground mb-6">
+          <motion.div variants={itemVariants} className="flex flex-col justify-center order-1 lg:order-2">
+            <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-4 sm:mb-6">
               Connect With Me
             </h3>
             
-            <div className="flex gap-4 mb-8">
+            <div className="flex gap-3 sm:gap-4 mb-6 sm:mb-8">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl glass glass-hover group"
+                  className="p-3 sm:p-3.5 rounded-xl glass glass-hover group min-w-[48px] min-h-[48px] flex items-center justify-center"
                   aria-label={social.label}
                 >
                   <social.icon 
-                    size={24} 
+                    size={22} 
                     className="text-muted-foreground group-hover:text-primary transition-colors" 
                   />
                 </a>
               ))}
             </div>
 
-            <div className="glass rounded-xl p-6">
-              <p className="text-muted-foreground text-sm mb-4">
+            <div className="glass rounded-xl p-4 sm:p-6">
+              <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
                 Based in the digital realm, working with clients globally.
                 Available for freelance projects, consulting, and full-time opportunities.
               </p>
-              <p className="text-foreground font-medium">
+              <p className="text-sm sm:text-base text-foreground font-medium">
                 hello@example.com
               </p>
             </div>
