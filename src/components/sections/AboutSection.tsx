@@ -62,7 +62,7 @@ export const AboutSection = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.05 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               whileHover={{ scale: 1.05, y: -2 }}
               className="glass rounded-lg sm:rounded-xl p-3 sm:p-4 text-center glass-hover"
             >
