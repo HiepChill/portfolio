@@ -189,7 +189,7 @@ const BlogPostPage = () => {
           className="mb-8"
         >
           <Link
-            to="/#blog"
+            to="/blog"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft size={18} />
