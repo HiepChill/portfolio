@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { BackToTop } from "@/components/BackToTop";
 
 const blogPostsData: Record<string, {
   title: string;
@@ -167,10 +168,10 @@ const BlogPostPage = () => {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-foreground mb-4">Post not found</h1>
-          <Link to="/" className="text-primary hover:text-accent">
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-4">Post not found</h1>
+          <Link to="/" className="text-primary hover:text-accent transition-colors">
             Go back home
           </Link>
         </div>
@@ -181,78 +182,81 @@ const BlogPostPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="pt-24 pb-16 px-4 md:px-8 max-w-3xl mx-auto">
-        {/* Back button */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="mb-8"
-        >
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+      <main className="pt-20 sm:pt-24 pb-12 sm:pb-16">
+        <div className="container max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Back button */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="mb-6 sm:mb-8"
           >
-            <ArrowLeft size={18} />
-            Back to Blog
-          </Link>
-        </motion.div>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors py-2"
+            >
+              <ArrowLeft size={18} />
+              Back to Blog
+            </Link>
+          </motion.div>
 
-        {/* Header */}
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-12"
-        >
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary"
-              >
-                {tag}
+          {/* Header */}
+          <motion.header
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="mb-8 sm:mb-12"
+          >
+            {/* Tags */}
+            <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
+              {post.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2.5 sm:px-3 py-0.5 sm:py-1 text-xs rounded-full bg-primary/10 text-primary"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 sm:mb-6 leading-tight">
+              {post.title}
+            </h1>
+
+            {/* Meta */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-muted-foreground">
+              <span className="flex items-center gap-2">
+                <Calendar size={16} />
+                {post.date}
               </span>
-            ))}
-          </div>
+              <span className="flex items-center gap-2">
+                <Clock size={16} />
+                {post.readingTime}
+              </span>
+            </div>
+          </motion.header>
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 leading-tight">
-            {post.title}
-          </h1>
-
-          {/* Meta */}
-          <div className="flex items-center gap-6 text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <Calendar size={16} />
-              {post.date}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock size={16} />
-              {post.readingTime}
-            </span>
-          </div>
-        </motion.header>
-
-        {/* Content */}
-        <motion.article
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="prose prose-invert prose-lg max-w-none
-            prose-headings:text-foreground prose-headings:font-semibold
-            prose-p:text-muted-foreground
-            prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-            prose-strong:text-foreground
-            prose-code:text-primary prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-            prose-pre:bg-secondary prose-pre:border prose-pre:border-border
-            prose-li:text-muted-foreground
-            prose-ul:text-muted-foreground
-            prose-ol:text-muted-foreground"
-        >
-          <ReactMarkdown>{post.content}</ReactMarkdown>
-        </motion.article>
+          {/* Content with responsive prose */}
+          <motion.article
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="prose prose-sm sm:prose-base lg:prose-lg prose-invert max-w-none
+              prose-headings:text-foreground prose-headings:font-semibold
+              prose-p:text-muted-foreground
+              prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+              prose-strong:text-foreground
+              prose-code:text-primary prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
+              prose-pre:bg-secondary prose-pre:border prose-pre:border-border prose-pre:text-sm
+              prose-li:text-muted-foreground
+              prose-ul:text-muted-foreground
+              prose-ol:text-muted-foreground"
+          >
+            <ReactMarkdown>{post.content}</ReactMarkdown>
+          </motion.article>
+        </div>
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 };

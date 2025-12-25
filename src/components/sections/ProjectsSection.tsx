@@ -48,28 +48,28 @@ export const ProjectsSection = () => {
       <div className="relative">
         <motion.span
           variants={itemVariants}
-          className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block"
+          className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase mb-3 sm:mb-4 block"
         >
           Featured Work
         </motion.span>
         
         <motion.h2
           variants={itemVariants}
-          className="text-3xl md:text-4xl font-bold text-foreground mb-4"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4"
         >
           Projects
         </motion.h2>
         
         <motion.p
           variants={itemVariants}
-          className="text-muted-foreground max-w-2xl mb-12"
+          className="text-sm sm:text-base text-muted-foreground max-w-2xl mb-8 sm:mb-12"
         >
           A selection of projects showcasing my work in AI/ML, quantitative finance, 
           and full-stack development.
         </motion.p>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {/* Responsive Bento Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           {projects.map((project) => (
             <ProjectCard key={project.slug} {...project} />
           ))}

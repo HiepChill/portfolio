@@ -6,13 +6,13 @@ export const Footer = () => {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
-      className="py-8 px-4 md:px-8 border-t border-border"
+      className="py-6 sm:py-8 border-t border-border"
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <p className="text-xs sm:text-sm text-muted-foreground text-center sm:text-left">
           © {new Date().getFullYear()} Portfolio. All rights reserved.
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs sm:text-sm text-muted-foreground text-center sm:text-right">
           Built with React & Tailwind CSS
         </p>
       </div>
