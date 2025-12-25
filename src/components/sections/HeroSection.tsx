@@ -40,7 +40,8 @@ export const HeroSection = () => {
             <img
               src={profilePhoto}
               alt="Andrew Chu"
-              className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full object-cover object-top border-2 border-primary/50 glow-sm"
+              className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full object-cover border-2 border-primary/50 glow-sm"
+              style={{ objectPosition: 'center 15%' }}
             />
           </div>
         </motion.div>
