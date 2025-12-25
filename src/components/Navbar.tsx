@@ -70,7 +70,7 @@ export const Navbar = () => {
             to="/" 
             className="text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors"
           >
-            <span className="gradient-text">Portfolio</span>
+            <span className="gradient-text">Andrew Chu</span>
           </Link>
 
           {/* Desktop Navigation */}
