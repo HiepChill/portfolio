@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GradientButton } from "../ui/GradientButton";
+import profilePhoto from "@/assets/profile-photo.jpg";
 
 export const HeroSection = () => {
   const scrollToSection = (id: string) => {
@@ -26,11 +27,29 @@ export const HeroSection = () => {
       />
 
       <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Profile Picture */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="mb-6 sm:mb-8"
+        >
+          <div className="relative inline-block">
+            {/* Glow effect */}
+            <div className="absolute inset-0 rounded-full bg-primary/30 blur-xl animate-pulse" />
+            <img
+              src={profilePhoto}
+              alt="Andrew Chu"
+              className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full object-cover border-2 border-primary/50 glow-sm"
+            />
+          </div>
+        </motion.div>
+
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
           className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass mb-6 sm:mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
