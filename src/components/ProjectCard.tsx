@@ -7,7 +7,7 @@ import { itemVariants } from "./ui/SectionWrapper";
 interface ProjectCardProps {
   title: string;
   description: string;
-  techStack: string[];
+  techStack: readonly string[];
   githubUrl?: string;
   demoUrl?: string;
   slug: string;

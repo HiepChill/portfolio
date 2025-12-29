@@ -3,13 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/#about", label: "About" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
-];
+import { NAVBAR } from "@/constants/content";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -70,12 +64,12 @@ export const Navbar = () => {
             to="/" 
             className="text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors"
           >
-            <span className="gradient-text">Andrew Chu</span>
+            <span className="gradient-text">{NAVBAR.BRAND_NAME}</span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            {navLinks.map((link) => (
+            {NAVBAR.LINKS.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
@@ -92,7 +86,7 @@ export const Navbar = () => {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden p-3 -mr-3 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={isMobileMenuOpen ? NAVBAR.A11Y.CLOSE_MENU : NAVBAR.A11Y.OPEN_MENU}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -131,14 +125,14 @@ export const Navbar = () => {
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="absolute top-4 right-4 p-3 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
-                  aria-label="Close menu"
+                  aria-label={NAVBAR.A11Y.CLOSE_MENU}
                 >
                   <X size={24} />
                 </button>
 
                 {/* Nav Links */}
                 <nav className="flex flex-col gap-2">
-                  {navLinks.map((link, index) => (
+                  {NAVBAR.LINKS.map((link, index) => (
                     <motion.div
                       key={link.href}
                       initial={{ opacity: 0, x: 20 }}
@@ -159,7 +153,7 @@ export const Navbar = () => {
                 {/* Footer in mobile menu */}
                 <div className="mt-auto pt-8 border-t border-border">
                   <p className="text-sm text-muted-foreground text-center">
-                    Let's build something amazing
+                    {NAVBAR.MOBILE_FOOTER}
                   </p>
                 </div>
               </div>

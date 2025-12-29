@@ -5,28 +5,21 @@ import { GradientButton } from "../ui/GradientButton";
 import {
     Github,
     Linkedin,
-    Twitter,
+    Facebook,
     Mail,
     Send,
     CheckCircle,
-    Facebook,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT } from "@/constants/content";
 
-const socialLinks = [
-    { icon: Github, href: "https://github.com/HiepChill", label: "GitHub" },
-    {
-        icon: Linkedin,
-        href: "https://www.linkedin.com/in/andrewchu10/",
-        label: "LinkedIn",
-    },
-    {
-        icon: Facebook,
-        href: "https://facebook.com/hiepchu03",
-        label: "Facebook",
-    },
-    { icon: Mail, href: "mailto:cmvhiep.work@gmail.com", label: "Email" },
-];
+// Map social link IDs to their icons
+const socialIconMap: Record<string, typeof Github> = {
+    github: Github,
+    linkedin: Linkedin,
+    facebook: Facebook,
+    email: Mail,
+};
 
 export const ContactSection = () => {
     const [formState, setFormState] = useState({
@@ -50,9 +43,8 @@ export const ContactSection = () => {
         setFormState({ name: "", email: "", message: "" });
 
         toast({
-            title: "Message sent!",
-            description:
-                "Thank you for reaching out. I'll get back to you soon.",
+            title: CONTACT.TOAST.SUCCESS_TITLE,
+            description: CONTACT.TOAST.SUCCESS_DESCRIPTION,
         });
 
         // Reset submitted state after 3 seconds
@@ -69,22 +61,21 @@ export const ContactSection = () => {
                     variants={itemVariants}
                     className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase mb-3 sm:mb-4 block text-center"
                 >
-                    Get In Touch
+                    {CONTACT.LABEL}
                 </motion.span>
 
                 <motion.h2
                     variants={itemVariants}
                     className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3 sm:mb-4 text-center"
                 >
-                    Let's Work Together
+                    {CONTACT.TITLE}
                 </motion.h2>
 
                 <motion.p
                     variants={itemVariants}
                     className="text-sm sm:text-base text-muted-foreground text-center max-w-xl mx-auto mb-8 sm:mb-12"
                 >
-                    Have a project in mind or want to discuss opportunities? I'd
-                    love to hear from you.
+                    {CONTACT.DESCRIPTION}
                 </motion.p>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -102,7 +93,7 @@ export const ContactSection = () => {
                                         htmlFor="name"
                                         className="block text-xs sm:text-sm font-medium text-foreground mb-1.5 sm:mb-2"
                                     >
-                                        Name
+                                        {CONTACT.FORM.NAME_LABEL}
                                     </label>
                                     <input
                                         type="text"
@@ -116,7 +107,7 @@ export const ContactSection = () => {
                                             })
                                         }
                                         className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm sm:text-base"
-                                        placeholder="Your name"
+                                        placeholder={CONTACT.FORM.NAME_PLACEHOLDER}
                                     />
                                 </div>
 
@@ -125,7 +116,7 @@ export const ContactSection = () => {
                                         htmlFor="email"
                                         className="block text-xs sm:text-sm font-medium text-foreground mb-1.5 sm:mb-2"
                                     >
-                                        Email
+                                        {CONTACT.FORM.EMAIL_LABEL}
                                     </label>
                                     <input
                                         type="email"
@@ -139,7 +130,7 @@ export const ContactSection = () => {
                                             })
                                         }
                                         className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm sm:text-base"
-                                        placeholder="your@email.com"
+                                        placeholder={CONTACT.FORM.EMAIL_PLACEHOLDER}
                                     />
                                 </div>
                             </div>
@@ -149,7 +140,7 @@ export const ContactSection = () => {
                                     htmlFor="message"
                                     className="block text-xs sm:text-sm font-medium text-foreground mb-1.5 sm:mb-2"
                                 >
-                                    Message
+                                    {CONTACT.FORM.MESSAGE_LABEL}
                                 </label>
                                 <textarea
                                     id="message"
@@ -163,7 +154,7 @@ export const ContactSection = () => {
                                         })
                                     }
                                     className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-secondary/50 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none text-sm sm:text-base"
-                                    placeholder="Tell me about your project..."
+                                    placeholder={CONTACT.FORM.MESSAGE_PLACEHOLDER}
                                 />
                             </div>
 
@@ -174,15 +165,15 @@ export const ContactSection = () => {
                                 disabled={isSubmitting || isSubmitted}
                             >
                                 {isSubmitting ? (
-                                    <>Sending...</>
+                                    <>{CONTACT.FORM.SUBMITTING}</>
                                 ) : isSubmitted ? (
                                     <>
                                         <CheckCircle size={18} />
-                                        Sent!
+                                        {CONTACT.FORM.SUBMITTED}
                                     </>
                                 ) : (
                                     <>
-                                        Send Message
+                                        {CONTACT.FORM.SUBMIT_BUTTON}
                                         <Send size={18} />
                                     </>
                                 )}
@@ -196,35 +187,36 @@ export const ContactSection = () => {
                         className="flex flex-col justify-center order-1 lg:order-2"
                     >
                         <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-4 sm:mb-6">
-                            Connect With Me
+                            {CONTACT.SOCIAL.TITLE}
                         </h3>
 
                         <div className="flex gap-3 sm:gap-4 mb-6 sm:mb-8">
-                            {socialLinks.map((social) => (
-                                <a
-                                    key={social.label}
-                                    href={social.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="p-3 sm:p-3.5 rounded-xl glass glass-hover group min-w-[48px] min-h-[48px] flex items-center justify-center"
-                                    aria-label={social.label}
-                                >
-                                    <social.icon
-                                        size={22}
-                                        className="text-muted-foreground group-hover:text-primary transition-colors"
-                                    />
-                                </a>
-                            ))}
+                            {CONTACT.SOCIAL.LINKS.map((social) => {
+                                const Icon = socialIconMap[social.id];
+                                return (
+                                    <a
+                                        key={social.label}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="p-3 sm:p-3.5 rounded-xl glass glass-hover group min-w-[48px] min-h-[48px] flex items-center justify-center"
+                                        aria-label={social.label}
+                                    >
+                                        <Icon
+                                            size={22}
+                                            className="text-muted-foreground group-hover:text-primary transition-colors"
+                                        />
+                                    </a>
+                                );
+                            })}
                         </div>
 
                         <div className="glass rounded-xl p-4 sm:p-6">
                             <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
-                                Based in the digital realm, working with clients
-                                globally. Available for freelance projects,
-                                consulting, and full-time opportunities.
+                                {CONTACT.INFO.DESCRIPTION}
                             </p>
                             <p className="text-sm sm:text-base text-foreground font-medium">
-                                cmvhiep.work@gmail.com
+                                {CONTACT.INFO.EMAIL}
                             </p>
                         </div>
                     </motion.div>
