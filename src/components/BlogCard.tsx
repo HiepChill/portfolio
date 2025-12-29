@@ -9,7 +9,7 @@ interface BlogCardProps {
   date: string;
   readingTime: string;
   slug: string;
-  tags?: string[];
+  tags?: readonly string[];
 }
 
 export const BlogCard = ({

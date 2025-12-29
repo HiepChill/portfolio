@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GradientButton } from "../ui/GradientButton";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import { HERO } from "@/constants/content";
 
 export const HeroSection = () => {
   const scrollToSection = (id: string) => {
@@ -39,7 +40,7 @@ export const HeroSection = () => {
             <div className="absolute inset-0 rounded-full bg-primary/30 blur-xl animate-pulse" />
             <img
               src={profilePhoto}
-              alt="Andrew Chu"
+              alt={HERO.PROFILE_ALT}
               className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full object-cover border-2 border-primary/50 glow-sm"
               style={{ objectPosition: 'center 15%' }}
             />
@@ -54,7 +55,7 @@ export const HeroSection = () => {
           className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass mb-6 sm:mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs sm:text-sm text-muted-foreground">Available for new opportunities</span>
+          <span className="text-xs sm:text-sm text-muted-foreground">{HERO.STATUS_BADGE}</span>
         </motion.div>
 
         {/* Headline */}
@@ -64,8 +65,8 @@ export const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground mb-4 sm:mb-6 leading-tight"
         >
-          Data Scientist &{" "}
-          <span className="gradient-text block sm:inline">AI/ML Engineer</span>
+          {HERO.TITLE}{" "}
+          <span className="gradient-text block sm:inline">{HERO.TITLE_HIGHLIGHT}</span>
         </motion.h1>
 
         {/* Sub-headline */}
@@ -75,9 +76,8 @@ export const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 text-balance px-4"
         >
-          Building intelligent systems for complex financial ecosystems. 
-          Specializing in <span className="text-foreground">Fintech</span> & <span className="text-foreground">Crypto</span> with 
-          expertise in LLMs, quantitative analysis, and full-stack ML.
+          {HERO.DESCRIPTION.INTRO}{" "}
+          {HERO.DESCRIPTION.SPECIALIZATION} <span className="text-foreground">{HERO.DESCRIPTION.FINTECH}</span> & <span className="text-foreground">{HERO.DESCRIPTION.CRYPTO}</span> {HERO.DESCRIPTION.SKILLS}
         </motion.p>
 
         {/* CTAs */}
@@ -93,7 +93,7 @@ export const HeroSection = () => {
             onClick={() => scrollToSection("projects")}
             className="w-full sm:w-auto"
           >
-            View Projects
+            {HERO.CTA.PRIMARY}
             <ArrowRight size={20} />
           </GradientButton>
           <GradientButton
@@ -102,7 +102,7 @@ export const HeroSection = () => {
             onClick={() => scrollToSection("blog")}
             className="w-full sm:w-auto"
           >
-            Read Blog
+            {HERO.CTA.SECONDARY}
           </GradientButton>
         </motion.div>
 

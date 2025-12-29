@@ -1,16 +1,6 @@
 import { motion } from "framer-motion";
 import { SectionWrapper, itemVariants } from "../ui/SectionWrapper";
-
-const skills = [
-  "LLMs & Generative AI",
-  "Deep Learning",
-  "Quantitative Analysis",
-  "Full-stack ML",
-  "Python & PyTorch",
-  "React & TypeScript",
-  "Crypto Trading",
-  "Risk Modeling",
-];
+import { ABOUT } from "@/constants/content";
 
 export const AboutSection = () => {
   return (
@@ -22,32 +12,20 @@ export const AboutSection = () => {
             variants={itemVariants}
             className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase mb-3 sm:mb-4 block"
           >
-            About Me
+            {ABOUT.LABEL}
           </motion.span>
           
           <motion.h2
             variants={itemVariants}
             className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 sm:mb-6"
           >
-            Bridging Data Science, Gen AI & Software Development
+            {ABOUT.TITLE}
           </motion.h2>
           
           <motion.div variants={itemVariants} className="space-y-3 sm:space-y-4 text-sm sm:text-base text-muted-foreground">
-            <p>
-              I'm a Data Scientist and AI/ML Engineer with a passion for building 
-              intelligent systems that solve complex problems in the financial sector. 
-              My work sits at the intersection of cutting-edge machine learning and 
-              practical software engineering.
-            </p>
-            <p>
-              With deep expertise in Large Language Models, quantitative analysis, 
-              and full-stack development, I create end-to-end solutions that transform 
-              raw data into actionable insights and autonomous agents.
-            </p>
-            <p>
-              Currently focused on LLM agents for financial analysis, crypto market 
-              prediction models, and risk assessment frameworks for DeFi protocols.
-            </p>
+            {ABOUT.PARAGRAPHS.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
           </motion.div>
         </div>
 
@@ -56,7 +34,7 @@ export const AboutSection = () => {
           variants={itemVariants}
           className="order-1 lg:order-2 grid grid-cols-2 gap-2 sm:gap-3"
         >
-          {skills.map((skill, index) => (
+          {ABOUT.SKILLS.map((skill, index) => (
             <motion.div
               key={skill}
               initial={{ opacity: 0, scale: 0.9 }}
