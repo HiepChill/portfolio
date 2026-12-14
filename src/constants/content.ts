@@ -14,14 +14,14 @@ export const NAVBAR = {
   
   /** Navigation links */
   LINKS: [
+    { href: "/#projects", label: "Work" },
+    { href: "/journal", label: "Journal" },
     { href: "/#about", label: "About" },
-    { href: "/#projects", label: "Projects" },
-    { href: "/#blog", label: "Blog" },
     { href: "/#contact", label: "Contact" },
   ],
   
   /** Mobile menu footer text */
-  MOBILE_FOOTER: "Let's build something amazing",
+  MOBILE_FOOTER: "Data · AI · Product engineering",
   
   /** Accessibility labels */
   A11Y: {
@@ -38,25 +38,25 @@ export const HERO = {
   PROFILE_ALT: "Andrew Chu",
   
   /** Status badge */
-  STATUS_BADGE: "Available for new opportunities",
+  STATUS_BADGE: "Available for selected opportunities",
   
   /** Main headline */
-  TITLE: "Data Scientist &",
-  TITLE_HIGHLIGHT: "AI/ML Engineer",
+  TITLE: "Building useful intelligence",
+  TITLE_HIGHLIGHT: "for complex decisions.",
   
   /** Sub-headline description */
   DESCRIPTION: {
-    INTRO: "Building intelligent systems for complex financial ecosystems.",
-    SPECIALIZATION: "Specializing in",
-    FINTECH: "Fintech",
-    CRYPTO: "Crypto",
-    SKILLS: "with expertise in LLMs, quantitative analysis, and full-stack ML.",
+    INTRO: "I design and ship data products that turn complex signals into clear decisions.",
+    SPECIALIZATION: "Working across",
+    FINTECH: "machine learning",
+    CRYPTO: "quantitative systems",
+    SKILLS: "with a focus on clarity, reliability, and measurable outcomes.",
   },
   
   /** Call-to-action buttons */
   CTA: {
-    PRIMARY: "View Projects",
-    SECONDARY: "Read Blog",
+    PRIMARY: "Explore selected work",
+    SECONDARY: "Start a conversation",
   },
 } as const;
 
@@ -65,28 +65,25 @@ export const HERO = {
 // ============================================================================
 export const ABOUT = {
   /** Section label */
-  LABEL: "About Me",
+  LABEL: "Profile",
   
   /** Section title */
-  TITLE: "Bridging Data Science, Gen AI & Software Development",
+  TITLE: "From raw data to dependable products.",
   
   /** About paragraphs */
   PARAGRAPHS: [
-    "I'm a Data Scientist and AI/ML Engineer with a passion for building intelligent systems that solve complex problems in the financial sector. My work sits at the intersection of cutting-edge machine learning and practical software engineering.",
-    "With deep expertise in Large Language Models, quantitative analysis, and full-stack development, I create end-to-end solutions that transform raw data into actionable insights and autonomous agents.",
-    "Currently focused on LLM agents for financial analysis, crypto market prediction models, and risk assessment frameworks for DeFi protocols.",
+    "I'm a Data Scientist and AI/ML Engineer working at the intersection of machine learning, quantitative research, and software engineering.",
+    "I care about the whole system: framing the problem, building the model, designing the interface, and making the result useful in practice.",
   ],
   
   /** Skills list */
   SKILLS: [
-    "LLMs & Generative AI",
-    "Deep Learning",
-    "Quantitative Analysis",
-    "Full-stack ML",
+    "LLMs & applied AI",
+    "Quantitative research",
+    "Machine learning systems",
     "Python & PyTorch",
     "React & TypeScript",
-    "Crypto Trading",
-    "Risk Modeling",
+    "Product prototyping",
   ],
 } as const;
 
@@ -95,93 +92,13 @@ export const ABOUT = {
 // ============================================================================
 export const PROJECTS = {
   /** Section label */
-  LABEL: "Featured Work",
-  
-  /** Section title */
-  TITLE: "Projects",
-  
-  /** Section description */
-  DESCRIPTION: "A selection of projects showcasing my work in AI/ML, quantitative finance, and full-stack development.",
-  
-  /** Project items */
-  ITEMS: [
-    {
-      title: "LLM Trading Agent",
-      slug: "llm-trading-agent",
-      description: "An autonomous trading agent powered by GPT-4 that analyzes market sentiment, news, and technical indicators to execute trades on cryptocurrency exchanges.",
-      techStack: ["Python", "LangChain", "GPT-4", "CCXT", "Redis"],
-      githubUrl: "https://github.com",
-      demoUrl: "https://demo.com",
-      featured: true,
-    },
-    {
-      title: "DeFi Risk Analyzer",
-      slug: "defi-risk-analyzer",
-      description: "Real-time risk assessment tool for DeFi protocols. Analyzes smart contract vulnerabilities, liquidity depth, and protocol health metrics.",
-      techStack: ["Python", "Web3.py", "React", "PostgreSQL"],
-      githubUrl: "https://github.com",
-      featured: false,
-    },
-    {
-      title: "Crypto Sentiment Dashboard",
-      slug: "crypto-sentiment-dashboard",
-      description: "Real-time dashboard aggregating sentiment from Twitter, Reddit, and news sources using NLP models.",
-      techStack: ["FastAPI", "Transformers", "React", "D3.js"],
-      githubUrl: "https://github.com",
-      demoUrl: "https://demo.com",
-      featured: false,
-    },
-    {
-      title: "Quant Research Platform",
-      slug: "quant-research-platform",
-      description: "End-to-end platform for quantitative research including backtesting, factor analysis, and portfolio optimization with ML-based alpha generation.",
-      techStack: ["Python", "PyTorch", "Ray", "TimescaleDB", "React"],
-      githubUrl: "https://github.com",
-      featured: true,
-    },
-  ],
-} as const;
+  LABEL: "Selected work",
 
-// ============================================================================
-// BLOG - Used in src/components/sections/BlogSection.tsx
-// ============================================================================
-export const BLOG = {
-  /** Section label */
-  LABEL: "Latest Insights",
-  
   /** Section title */
-  TITLE: "Blog",
-  
-  /** View all link text */
-  VIEW_ALL: "View All Articles",
-  
-  /** Blog post items */
-  POSTS: [
-    {
-      title: "Building Autonomous LLM Agents for Financial Analysis",
-      slug: "llm-agents-financial-analysis",
-      excerpt: "A deep dive into architecting LLM-powered agents that can analyze financial data, generate reports, and make trading decisions with minimal human intervention.",
-      date: "Dec 15, 2024",
-      readingTime: "12 min read",
-      tags: ["LLMs", "Finance", "Agents"],
-    },
-    {
-      title: "Quantitative Risk Modeling in DeFi: A Practical Guide",
-      slug: "quant-risk-modeling-defi",
-      excerpt: "Exploring methodologies for assessing and quantifying risk in decentralized finance protocols, from smart contract analysis to liquidity risk assessment.",
-      date: "Nov 28, 2024",
-      readingTime: "9 min read",
-      tags: ["DeFi", "Risk", "Quantitative"],
-    },
-    {
-      title: "Fine-tuning LLMs for Crypto Market Sentiment Analysis",
-      slug: "finetuning-llms-crypto-sentiment",
-      excerpt: "How to fine-tune open-source LLMs on domain-specific data to achieve state-of-the-art performance in cryptocurrency sentiment classification.",
-      date: "Oct 12, 2024",
-      readingTime: "15 min read",
-      tags: ["NLP", "Crypto", "ML"],
-    },
-  ],
+  TITLE: "Projects & experiments",
+
+  /** Section description */
+  DESCRIPTION: "A focused selection of work across applied AI, quantitative systems, and product engineering.",
 } as const;
 
 // ============================================================================
@@ -189,47 +106,27 @@ export const BLOG = {
 // ============================================================================
 export const CONTACT = {
   /** Section label */
-  LABEL: "Get In Touch",
+  LABEL: "Contact",
   
   /** Section title */
-  TITLE: "Let's Work Together",
+  TITLE: "Let's make something useful.",
   
   /** Section description */
-  DESCRIPTION: "Have a project in mind or want to discuss opportunities? I'd love to hear from you.",
-  
-  /** Form labels and placeholders */
-  FORM: {
-    NAME_LABEL: "Name",
-    NAME_PLACEHOLDER: "Your name",
-    EMAIL_LABEL: "Email",
-    EMAIL_PLACEHOLDER: "your@email.com",
-    MESSAGE_LABEL: "Message",
-    MESSAGE_PLACEHOLDER: "Tell me about your project...",
-    SUBMIT_BUTTON: "Send Message",
-    SUBMITTING: "Sending...",
-    SUBMITTED: "Sent!",
-  },
-  
-  /** Toast messages */
-  TOAST: {
-    SUCCESS_TITLE: "Message sent!",
-    SUCCESS_DESCRIPTION: "Thank you for reaching out. I'll get back to you soon.",
-  },
+  DESCRIPTION: "For collaborations, product ideas, or a thoughtful conversation about data and AI, email is the best place to start.",
   
   /** Social section */
   SOCIAL: {
-    TITLE: "Connect With Me",
+    TITLE: "Elsewhere",
     LINKS: [
       { id: "github", href: "https://github.com/HiepChill", label: "GitHub" },
       { id: "linkedin", href: "https://www.linkedin.com/in/andrewchu10/", label: "LinkedIn" },
-      { id: "facebook", href: "https://facebook.com/hiepchu03", label: "Facebook" },
       { id: "email", href: "mailto:cmvhiep.work@gmail.com", label: "Email" },
     ],
   },
   
   /** Info box */
   INFO: {
-    DESCRIPTION: "Based in the digital realm, working with clients globally. Available for freelance projects, consulting, and full-time opportunities.",
+    DESCRIPTION: "Open to meaningful product work, research collaborations, and selected opportunities.",
     EMAIL: "cmvhiep.work@gmail.com",
   },
 } as const;
@@ -239,10 +136,10 @@ export const CONTACT = {
 // ============================================================================
 export const FOOTER = {
   /** Copyright text (year is dynamic) */
-  COPYRIGHT: "Portfolio. All rights reserved.",
+  COPYRIGHT: "Andrew Chu.",
   
   /** Built with text */
-  BUILT_WITH: "Built with React & Tailwind CSS",
+  BUILT_WITH: "Data · AI · Product engineering",
 } as const;
 
 // ============================================================================
@@ -253,7 +150,6 @@ export const CONTENT = {
   HERO,
   ABOUT,
   PROJECTS,
-  BLOG,
   CONTACT,
   FOOTER,
 } as const;

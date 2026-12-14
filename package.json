@@ -1,13 +1,15 @@
 {
     "name": "vite_react_shadcn_ts",
-    "homepage": "https://HiepChill.github.io/portfolio",
+    "homepage": "https://andrewchu.cv",
     "private": true,
     "version": "0.0.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build",
+        "build": "node scripts/check-journal.mjs && vite build && node scripts/prepare-sites-build.mjs",
         "build:dev": "vite build --mode development",
+        "journal:new": "node scripts/new-journal-post.mjs",
+        "journal:check": "node scripts/check-journal.mjs",
         "lint": "eslint .",
         "preview": "vite preview",
         "predeploy": "npm run build",

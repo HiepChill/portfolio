@@ -17,5 +17,6 @@ export default defineConfig(({ mode }) => ({
             "@": path.resolve(__dirname, "./src"),
         },
     },
-    base: "/portfolio/",
+    // Relative assets work on both GitHub Pages (/portfolio/) and a root domain.
+    base: "./",
 }));

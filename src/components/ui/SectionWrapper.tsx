@@ -12,8 +12,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
+      staggerChildren: 0.07,
     },
   },
 };
@@ -24,7 +23,7 @@ export const itemVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.45,
       ease: [0.25, 0.46, 0.45, 0.94] as const,
     },
   },
@@ -36,10 +35,10 @@ export const SectionWrapper = ({ children, className, id }: SectionWrapperProps)
       id={id}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, margin: "-100px" }}
+      viewport={{ once: true, margin: "-80px" }}
       variants={containerVariants}
       className={cn(
-        "py-20 md:py-32 px-4 md:px-8 max-w-7xl mx-auto",
+        "mx-auto max-w-[1120px] px-5 py-20 sm:px-8 md:py-28 lg:px-12",
         className
       )}
     >

@@ -4,48 +4,47 @@ import { ABOUT } from "@/constants/content";
 
 export const AboutSection = () => {
   return (
-    <SectionWrapper id="about">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
-        {/* Text Content */}
-        <div className="order-2 lg:order-1">
+    <SectionWrapper id="about" className="border-t border-border">
+      <div className="grid gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(260px,0.85fr)] md:gap-16 lg:gap-24">
+        <div>
           <motion.span
             variants={itemVariants}
-            className="text-primary text-xs sm:text-sm font-medium tracking-wider uppercase mb-3 sm:mb-4 block"
+            className="section-kicker"
           >
             {ABOUT.LABEL}
           </motion.span>
-          
+
           <motion.h2
             variants={itemVariants}
-            className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 sm:mb-6"
+            className="mt-5 max-w-xl text-3xl font-medium leading-tight tracking-[-0.03em] text-foreground sm:text-4xl lg:text-5xl"
           >
             {ABOUT.TITLE}
           </motion.h2>
-          
-          <motion.div variants={itemVariants} className="space-y-3 sm:space-y-4 text-sm sm:text-base text-muted-foreground">
+
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 max-w-2xl space-y-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8"
+          >
             {ABOUT.PARAGRAPHS.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </motion.div>
         </div>
 
-        {/* Skills Grid */}
         <motion.div
           variants={itemVariants}
-          className="order-1 lg:order-2 grid grid-cols-2 gap-2 sm:gap-3"
+          className="self-end border-t border-border"
         >
           {ABOUT.SKILLS.map((skill, index) => (
-            <motion.div
+            <div
               key={skill}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.05 }}
-              viewport={{ once: false }}
-              whileHover={{ scale: 1.05, y: -2 }}
-              className="glass rounded-lg sm:rounded-xl p-3 sm:p-4 text-center glass-hover"
+              className="flex items-center justify-between border-b border-border py-4 text-sm text-foreground sm:py-5 sm:text-base"
             >
-              <span className="text-xs sm:text-sm font-medium text-foreground">{skill}</span>
-            </motion.div>
+              <span>{skill}</span>
+              <span className="font-mono text-xs text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
           ))}
         </motion.div>
       </div>

@@ -1,6 +1,5 @@
-import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 import { ButtonHTMLAttributes, forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface GradientButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline";
@@ -11,32 +10,33 @@ interface GradientButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export const GradientButton = forwardRef<HTMLButtonElement, GradientButtonProps>(
   ({ className, variant = "primary", size = "md", children, ...props }, ref) => {
     const variants = {
-      primary: "bg-primary text-primary-foreground hover:bg-primary/90 glow-sm hover:glow",
-      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-      outline: "border border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary",
+      primary:
+        "border border-primary bg-primary text-primary-foreground hover:bg-primary/90",
+      secondary:
+        "border border-border bg-secondary text-secondary-foreground hover:border-foreground/20 hover:bg-secondary/80",
+      outline:
+        "border border-border bg-transparent text-foreground hover:border-foreground/40 hover:bg-secondary/50",
     };
 
     const sizes = {
-      sm: "px-4 py-2 text-sm",
-      md: "px-6 py-3 text-base",
-      lg: "px-8 py-4 text-lg",
+      sm: "min-h-10 px-4 py-2 text-sm",
+      md: "min-h-11 px-5 py-2.5 text-sm",
+      lg: "min-h-12 px-6 py-3 text-base",
     };
 
     return (
-      <motion.button
+      <button
         ref={ref}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-300",
+          "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
           variants[variant],
           sizes[size],
           className
         )}
-        {...(props as any)}
+        {...props}
       >
         {children}
-      </motion.button>
+      </button>
     );
   }
 );

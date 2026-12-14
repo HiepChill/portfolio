@@ -1,125 +1,103 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GradientButton } from "../ui/GradientButton";
 import profilePhoto from "@/assets/profile-photo.jpg";
 import { HERO } from "@/constants/content";
 
 export const HeroSection = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    element?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+    });
   };
 
+  const reveal = (delay: number) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.45,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: [0.25, 0.46, 0.45, 0.94] as const,
+    },
+  });
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 noise pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-48 h-48 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-40 h-40 sm:w-64 sm:h-64 lg:w-80 lg:h-80 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
-      
-      {/* Grid pattern */}
-      <div 
-        className="absolute inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-                            linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px',
-        }}
-      />
-
-      <div className="container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Profile Picture */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6 sm:mb-8"
-        >
-          <div className="relative inline-block">
-            {/* Glow effect */}
-            <div className="absolute inset-0 rounded-full bg-primary/30 blur-xl animate-pulse" />
-            <img
-              src={profilePhoto}
-              alt={HERO.PROFILE_ALT}
-              className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full object-cover border-2 border-primary/50 glow-sm"
-              style={{ objectPosition: 'center 15%' }}
-            />
-          </div>
-        </motion.div>
-
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass mb-6 sm:mb-8"
-        >
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          <span className="text-xs sm:text-sm text-muted-foreground">{HERO.STATUS_BADGE}</span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground mb-4 sm:mb-6 leading-tight"
-        >
-          {HERO.TITLE}{" "}
-          <span className="gradient-text block sm:inline">{HERO.TITLE_HIGHLIGHT}</span>
-        </motion.h1>
-
-        {/* Sub-headline */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 text-balance px-4"
-        >
-          {HERO.DESCRIPTION.INTRO}{" "}
-          {HERO.DESCRIPTION.SPECIALIZATION} <span className="text-foreground">{HERO.DESCRIPTION.FINTECH}</span> & <span className="text-foreground">{HERO.DESCRIPTION.CRYPTO}</span> {HERO.DESCRIPTION.SKILLS}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
-        >
-          <GradientButton
-            variant="primary"
-            size="lg"
-            onClick={() => scrollToSection("projects")}
-            className="w-full sm:w-auto"
-          >
-            {HERO.CTA.PRIMARY}
-            <ArrowRight size={20} />
-          </GradientButton>
-          <GradientButton
-            variant="outline"
-            size="lg"
-            onClick={() => scrollToSection("blog")}
-            className="w-full sm:w-auto"
-          >
-            {HERO.CTA.SECONDARY}
-          </GradientButton>
-        </motion.div>
-
-        {/* Scroll indicator - hidden on small screens */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
-          className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 hidden sm:block"
-        >
+    <section className="flex min-h-[100svh] items-center border-b border-border pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
+      <div className="mx-auto grid w-full max-w-[1080px] items-end gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_11rem] lg:gap-16 lg:px-12">
+        <div>
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2"
+            {...reveal(0)}
+            className="mb-7 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground sm:mb-9"
           >
-            <div className="w-1 h-2 rounded-full bg-muted-foreground" />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-primary"
+            />
+            <span>{HERO.STATUS_BADGE}</span>
           </motion.div>
+
+          <motion.h1
+            {...reveal(0.06)}
+            className="max-w-4xl text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-foreground"
+          >
+            {HERO.TITLE}{" "}
+            <span className="text-primary">{HERO.TITLE_HIGHLIGHT}</span>
+          </motion.h1>
+
+          <motion.p
+            {...reveal(0.12)}
+            className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:mt-9 sm:text-lg sm:leading-8"
+          >
+            {HERO.DESCRIPTION.INTRO}{" "}
+            {HERO.DESCRIPTION.SPECIALIZATION}{" "}
+            <span className="text-foreground">{HERO.DESCRIPTION.FINTECH}</span>
+            {" & "}
+            <span className="text-foreground">{HERO.DESCRIPTION.CRYPTO}</span>{" "}
+            {HERO.DESCRIPTION.SKILLS}
+          </motion.p>
+
+          <motion.div
+            {...reveal(0.18)}
+            className="mt-9 flex flex-col gap-3 sm:mt-11 sm:flex-row sm:items-center"
+          >
+            <GradientButton
+              type="button"
+              variant="primary"
+              size="lg"
+              onClick={() => scrollToSection("projects")}
+              className="w-full sm:w-auto"
+            >
+              {HERO.CTA.PRIMARY}
+              <ArrowRight aria-hidden="true" size={18} />
+            </GradientButton>
+            <GradientButton
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => scrollToSection("contact")}
+              className="w-full sm:w-auto"
+            >
+              {HERO.CTA.SECONDARY}
+            </GradientButton>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: 0.12 }}
+          className="order-first justify-self-start lg:order-last lg:justify-self-end"
+        >
+          <img
+            src={profilePhoto}
+            alt={HERO.PROFILE_ALT}
+            width={176}
+            height={220}
+            className="h-32 w-28 rounded-sm border border-border object-cover grayscale sm:h-40 sm:w-32 lg:h-52 lg:w-44"
+            style={{ objectPosition: "center 15%" }}
+          />
         </motion.div>
       </div>
     </section>

@@ -1,112 +1,170 @@
-import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Github, ExternalLink } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { GradientButton } from "@/components/ui/GradientButton";
+import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import { Link, useParams } from "react-router-dom";
 import { BackToTop } from "@/components/BackToTop";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { getProject } from "@/lib/content";
 
-const projectsData: Record<string, {
-  title: string;
-  description: string;
-  fullDescription: string;
-  techStack: string[];
-  githubUrl?: string;
-  demoUrl?: string;
-  features: string[];
-}> = {
-  "llm-trading-agent": {
-    title: "LLM Trading Agent",
-    description: "An autonomous trading agent powered by GPT-4",
-    fullDescription: `This project implements a fully autonomous trading agent that leverages GPT-4's reasoning capabilities to analyze market conditions and execute trades on cryptocurrency exchanges.
-    
-The system uses a modular architecture with separate components for data ingestion, analysis, decision-making, and execution. Risk management is built into the core decision loop.`,
-    techStack: ["Python", "LangChain", "GPT-4", "CCXT", "Redis", "FastAPI"],
-    githubUrl: "https://github.com",
-    demoUrl: "https://demo.com",
-    features: ["Real-time market data processing", "Multi-exchange support", "Sentiment analysis", "Risk management", "Backtesting framework", "Performance dashboard"],
-  },
-  "defi-risk-analyzer": {
-    title: "DeFi Risk Analyzer",
-    description: "Real-time risk assessment for DeFi protocols",
-    fullDescription: `A comprehensive risk assessment tool for DeFi protocols analyzing smart contract vulnerabilities, liquidity depth, and protocol health metrics.`,
-    techStack: ["Python", "Web3.py", "React", "PostgreSQL", "Redis"],
-    githubUrl: "https://github.com",
-    features: ["Smart contract scanning", "Liquidity analysis", "Protocol monitoring", "Custom risk scoring", "Real-time alerts"],
-  },
-  "crypto-sentiment-dashboard": {
-    title: "Crypto Sentiment Dashboard",
-    description: "Real-time sentiment aggregation platform",
-    fullDescription: `A real-time dashboard aggregating sentiment from Twitter, Reddit, and news sources using state-of-the-art NLP models.`,
-    techStack: ["FastAPI", "Transformers", "React", "D3.js", "PostgreSQL"],
-    githubUrl: "https://github.com",
-    demoUrl: "https://demo.com",
-    features: ["Multi-platform aggregation", "Fine-tuned models", "Interactive visualizations", "Historical analysis", "API access"],
-  },
-  "quant-research-platform": {
-    title: "Quant Research Platform",
-    description: "End-to-end quantitative research platform",
-    fullDescription: `A comprehensive platform for quantitative research including backtesting, factor analysis, and portfolio optimization with ML-based alpha generation.`,
-    techStack: ["Python", "PyTorch", "Ray", "TimescaleDB", "React"],
-    githubUrl: "https://github.com",
-    features: ["Advanced backtesting", "Factor analysis", "ML alpha generation", "Portfolio optimization", "Risk analytics", "Distributed computing"],
-  },
-};
+const focusStyles =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background";
 
 const ProjectPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const project = slug ? projectsData[slug] : null;
+  const project = slug ? getProject(slug) : undefined;
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="text-center">
-          <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-4">Project not found</h1>
-          <Link to="/" className="text-primary hover:text-accent">Go back home</Link>
+      <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+        <div className="max-w-md text-center">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            404 / Project
+          </p>
+          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+            Project not found
+          </h1>
+          <p className="mt-4 leading-7 text-muted-foreground">
+            The project may have moved or is no longer available.
+          </p>
+          <Link
+            to="/#projects"
+            className={`mt-7 inline-flex min-h-11 items-center gap-2 border-b border-border text-sm font-medium text-foreground transition-colors hover:border-foreground ${focusStyles}`}
+          >
+            <ArrowLeft aria-hidden="true" size={16} />
+            Back to projects
+          </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="pt-20 sm:pt-24 pb-12 sm:pb-16">
-        <div className="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="mb-6 sm:mb-8">
-            <Link to="/#projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors py-2">
-              <ArrowLeft size={18} />Back to Projects
-            </Link>
-          </motion.div>
+      <main className="px-4 pb-16 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
+        <article className="mx-auto max-w-5xl">
+          <Link
+            to="/#projects"
+            className={`inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground ${focusStyles}`}
+          >
+            <ArrowLeft aria-hidden="true" size={16} />
+            Back to projects
+          </Link>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="mb-6 sm:mb-8">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 sm:mb-4">{project.title}</h1>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-4 sm:mb-6">{project.description}</p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              {project.githubUrl && <GradientButton variant="outline" onClick={() => window.open(project.githubUrl, "_blank", "noopener,noreferrer")} className="w-full sm:w-auto"><Github size={18} />View Code</GradientButton>}
-              {project.demoUrl && <GradientButton variant="primary" onClick={() => window.open(project.demoUrl, "_blank", "noopener,noreferrer")} className="w-full sm:w-auto"><ExternalLink size={18} />Live Demo</GradientButton>}
+          <header className="grid gap-8 border-b border-border pb-12 pt-10 md:grid-cols-[minmax(0,1.25fr)_minmax(16rem,0.75fr)] md:gap-12 md:pb-16 md:pt-14">
+            <div>
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                Case study
+              </p>
+              <h1 className="max-w-3xl text-4xl font-medium leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                {project.title}
+              </h1>
             </div>
-          </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-8 sm:mb-12">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4">Tech Stack</h2>
-            <div className="flex flex-wrap gap-2">{project.techStack.map((tech) => <span key={tech} className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-secondary text-secondary-foreground text-xs sm:text-sm font-medium">{tech}</span>)}</div>
-          </motion.div>
+            <div className="flex flex-col justify-end">
+              <p className="text-base leading-7 text-muted-foreground sm:text-lg">
+                {project.description}
+              </p>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="glass rounded-xl sm:rounded-2xl p-5 sm:p-8 mb-8 sm:mb-12">
-            <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4">Overview</h2>
-            <div className="prose prose-sm sm:prose-base prose-invert max-w-none">
-              {project.fullDescription.split("\n\n").map((p, i) => <p key={i} className="text-muted-foreground mb-3 sm:mb-4 last:mb-0">{p}</p>)}
+              {(project.githubUrl || project.demoUrl) && (
+                <nav aria-label="Project links" className="mt-7 flex flex-wrap gap-3">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex min-h-11 items-center gap-2 border border-border px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted ${focusStyles}`}
+                    >
+                      <Github aria-hidden="true" size={17} />
+                      View code
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex min-h-11 items-center gap-2 bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-80 ${focusStyles}`}
+                    >
+                      <ExternalLink aria-hidden="true" size={17} />
+                      Live site
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </nav>
+              )}
             </div>
-          </motion.div>
+          </header>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-            <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4">Key Features</h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3">
-              {project.features.map((f) => <li key={f} className="flex items-center gap-3 glass rounded-lg p-3 sm:p-4"><span className="w-2 h-2 rounded-full bg-primary shrink-0" /><span className="text-xs sm:text-sm text-muted-foreground">{f}</span></li>)}
+          <section
+            aria-labelledby="stack-heading"
+            className="grid gap-5 border-b border-border py-10 md:grid-cols-[12rem_1fr] md:py-12"
+          >
+            <h2
+              id="stack-heading"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
+            >
+              Technology
+            </h2>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-foreground">
+              {project.techStack.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
             </ul>
-          </motion.div>
-        </div>
+          </section>
+
+          <section
+            aria-labelledby="overview-heading"
+            className="grid gap-7 border-b border-border py-10 md:grid-cols-[12rem_1fr] md:py-16"
+          >
+            <h2
+              id="overview-heading"
+              className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
+            >
+              Overview
+            </h2>
+            <div
+              className="prose prose-sm max-w-none text-muted-foreground sm:prose-base
+                prose-headings:font-medium prose-headings:tracking-tight prose-headings:text-foreground
+                prose-p:leading-7 prose-p:text-muted-foreground
+                prose-a:text-foreground prose-a:underline prose-a:underline-offset-4
+                prose-strong:text-foreground
+                prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-foreground
+                prose-pre:border prose-pre:border-border prose-pre:bg-muted prose-pre:text-foreground
+                prose-li:text-muted-foreground"
+            >
+              <ReactMarkdown>{project.content}</ReactMarkdown>
+            </div>
+          </section>
+
+          {project.features.length > 0 && (
+            <section
+              aria-labelledby="features-heading"
+              className="grid gap-7 py-10 md:grid-cols-[12rem_1fr] md:py-16"
+            >
+              <h2
+                id="features-heading"
+                className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
+              >
+                Key features
+              </h2>
+              <ol className="border-t border-border">
+                {project.features.map((feature, index) => (
+                  <li
+                    key={feature}
+                    className="grid grid-cols-[2rem_1fr] gap-4 border-b border-border py-4 text-sm leading-7 text-muted-foreground sm:text-base"
+                  >
+                    <span aria-hidden="true" className="text-xs tabular-nums text-muted-foreground">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+        </article>
       </main>
       <Footer />
       <BackToTop />

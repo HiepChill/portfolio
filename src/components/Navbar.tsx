@@ -1,166 +1,141 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { NAVBAR } from "@/constants/content";
+
+const linkClassName =
+  "rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background motion-reduce:transition-none";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMobileMenuOpen]);
+  }, [location.pathname, location.hash]);
 
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false);
-    
-    // Handle hash navigation
-    if (href.startsWith("/#")) {
+
+    if (href.startsWith("/#") && location.pathname === "/") {
       const sectionId = href.replace("/#", "");
-      if (location.pathname === "/") {
-        const element = document.getElementById(sectionId);
-        element?.scrollIntoView({ behavior: "smooth" });
-      }
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      });
     }
   };
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled ? "glass py-3 md:py-4" : "py-4 md:py-6"
-        )}
-      >
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link 
-            to="/" 
-            className="text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors"
-          >
-            <span className="gradient-text">{NAVBAR.BRAND_NAME}</span>
-          </Link>
+    <motion.nav
+      aria-label="Primary navigation"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.35 }}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 motion-reduce:transition-none",
+        isScrolled
+          ? "border-border bg-background"
+          : "border-transparent bg-background"
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12">
+        <Link
+          to="/"
+          className="rounded-sm text-base font-semibold tracking-[-0.02em] text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background motion-reduce:transition-none sm:text-lg"
+        >
+          {NAVBAR.BRAND_NAME}
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            {NAVBAR.LINKS.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors relative group py-2"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button - 44x44px touch target */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-3 -mr-3 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label={isMobileMenuOpen ? NAVBAR.A11Y.CLOSE_MENU : NAVBAR.A11Y.OPEN_MENU}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </motion.nav>
-
-      {/* Mobile Menu - Full Screen Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 md:hidden"
-          >
-            {/* Backdrop */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-background/95 backdrop-blur-xl"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-            
-            {/* Menu Content - Slide in from right */}
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 h-full w-full max-w-sm glass border-l border-border"
+        <div className="hidden items-center gap-7 md:flex lg:gap-9">
+          {NAVBAR.LINKS.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={() => handleNavClick(link.href)}
+              className={linkClassName}
             >
-              <div className="flex flex-col h-full pt-20 px-6 pb-8">
-                {/* Close Button */}
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-sm text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none md:hidden"
+              aria-label={NAVBAR.A11Y.OPEN_MENU}
+            >
+              <Menu aria-hidden="true" size={22} />
+            </button>
+          </SheetTrigger>
+
+          <SheetContent
+            side="right"
+            className="flex w-full flex-col border-border bg-background p-0 shadow-none motion-reduce:transition-none motion-reduce:data-[state=closed]:animate-none motion-reduce:data-[state=open]:animate-none sm:max-w-sm [&>button]:hidden"
+          >
+            <SheetTitle className="sr-only">Primary navigation</SheetTitle>
+
+            <div className="flex h-16 items-center justify-between border-b border-border px-5">
+              <Link
+                to="/"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="rounded-sm text-base font-semibold tracking-[-0.02em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              >
+                {NAVBAR.BRAND_NAME}
+              </Link>
+
+              <SheetClose asChild>
                 <button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="absolute top-4 right-4 p-3 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center"
+                  type="button"
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-sm text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
                   aria-label={NAVBAR.A11Y.CLOSE_MENU}
                 >
-                  <X size={24} />
+                  <X aria-hidden="true" size={22} />
                 </button>
+              </SheetClose>
+            </div>
 
-                {/* Nav Links */}
-                <nav className="flex flex-col gap-2">
-                  {NAVBAR.LINKS.map((link, index) => (
-                    <motion.div
-                      key={link.href}
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                    >
-                      <Link
-                        to={link.href}
-                        onClick={() => handleNavClick(link.href)}
-                        className="flex items-center py-4 px-4 text-xl font-medium text-foreground hover:text-primary hover:bg-primary/10 rounded-xl transition-all min-h-[56px]"
-                      >
-                        {link.label}
-                      </Link>
-                    </motion.div>
-                  ))}
-                </nav>
+            <div className="flex flex-1 flex-col px-5 pb-8 pt-8">
+              <nav className="flex flex-col" aria-label="Mobile navigation">
+                {NAVBAR.LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    className="border-b border-border py-5 text-2xl font-medium tracking-[-0.03em] text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary motion-reduce:transition-none"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
 
-                {/* Footer in mobile menu */}
-                <div className="mt-auto pt-8 border-t border-border">
-                  <p className="text-sm text-muted-foreground text-center">
-                    {NAVBAR.MOBILE_FOOTER}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+              <p className="mt-auto border-t border-border pt-6 text-sm leading-6 text-muted-foreground">
+                {NAVBAR.MOBILE_FOOTER}
+              </p>
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
+    </motion.nav>
   );
 };
